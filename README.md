@@ -14,12 +14,12 @@ This program can perform various tasks such as:
 1.Generate 100 random numbers  
 2.Display all records
 3.Sort records
-  1.Selection Sort
+  (1.Selection Sort
   2.Quick Sort
   3.Merge Sort
-  4.Exit
+  4.Exit)
 4.Search for a number
-  1.Binary Search
+  (1.Binary Search
   2.Interpolation Search
-  3.Exit
+  3.Exit)
 5.Exit
