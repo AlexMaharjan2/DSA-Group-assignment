@@ -2,6 +2,7 @@
 #include<cstdlib>
 #include<ctime>
 #include<utility>
+#include<chrono>
 
 using namespace std;
 
@@ -156,7 +157,7 @@ void interpolation(int arr[], int size,int target){
 
 void menu(){
     cout<<"\n\n===================== Menu =====================\n\n";
-    cout<<"1. Generate 100 random numbers\n";
+    cout<<"1. Generate 10000 random numbers\n";
     cout<<"2. Display all records\n";
     cout<<"3. Sort records\n";
     cout<<"4. Search for number\n";
@@ -188,12 +189,12 @@ void printArray(int arr[], int size){
 void generateRandom(int arr[], int size){
     srand(static_cast<unsigned int>(time(nullptr)));
     for(int i = 0; i < size; i++){
-        arr[i] = (rand()%1000)+1;
+        arr[i] = (rand()%100000)+1;
     }
 }
 
 int main(){
-    const int size = 100;
+    const int size = 10000;
     int arr[size];
     int n = 0;
     int m=0;
@@ -219,18 +220,33 @@ int main(){
                 cin>>m;
                 switch (m)
                 {
-                case 1:
+                case 1:{
+                    auto start = chrono::high_resolution_clock::now();
                     selection(arr,size);
+                    auto end = chrono::high_resolution_clock::now();
+                    auto duration = chrono::duration_cast<chrono::nanoseconds>(end - start);
                     cout<<"Records sorted using Selection sort!\n";
+                    cout << "Time taken: " << duration.count() << " nanoseconds\n";
                     break;
-                case 2:
+                }
+                case 2:{
+                    auto start = chrono::high_resolution_clock::now();
                     quickSort(arr,0,size-1);
+                    auto end = chrono::high_resolution_clock::now();
+                    auto duration = chrono::duration_cast<chrono::nanoseconds>(end - start);
                     cout<<"Records sorted using Quick sort!\n";
+                    cout << "Time taken: " << duration.count() << " nanoseconds\n";
                     break;
-                case 3:
+                }
+                case 3:{
+                    auto start = chrono::high_resolution_clock::now();
                     mergeSort(arr,0,size-1);
+                    auto end = chrono::high_resolution_clock::now();
+                    auto duration = chrono::duration_cast<chrono::nanoseconds>(end - start);
                     cout<<"Records sorted using Merge sort!\n";
+                    cout << "Time taken: " << duration.count() << " nanoseconds\n";
                     break;
+                }
                 case 4:
                     break;
                 default:
@@ -247,16 +263,26 @@ int main(){
                 
                 switch (o)
                 {
-                case 1:
+                case 1:{
                     cout<<"Enter the number you want to search: ";
                     cin>>target;
+                    auto start = chrono::high_resolution_clock::now();
                     binary(arr,size,target);
+                    auto end = chrono::high_resolution_clock::now();
+                    auto duration = chrono::duration_cast<chrono::nanoseconds>(end - start);
+                    cout << "\nTime taken: " << duration.count() << " nanoseconds\n";
                     break;
-                case 2:
+                }
+                case 2:{
                     cout<<"Enter the number you want to search: ";
                     cin>>target;
+                    auto start = chrono::high_resolution_clock::now();
                     interpolation(arr,size,target);
+                    auto end = chrono::high_resolution_clock::now();
+                    auto duration = chrono::duration_cast<chrono::nanoseconds>(end - start);
+                    cout << "\nTime taken: " << duration.count() << " nanoseconds\n";
                     break;
+                }
                 case 3:
                     break;
                 default:
